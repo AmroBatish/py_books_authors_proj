@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-success text-white">Add an Author</div>
+      <div class="card-body">
+        <form method="post" action="{% url 'add_author' %}">
+          {% csrf_token %}
+          <div class="mb-2"><input class="form-control" name="first_name" placeholder="First Name" required></div>
+          <div class="mb-2"><input class="form-control" name="last_name" placeholder="Last Name" required></div>
+          <div class="mb-2"><textarea class="form-control" name="notes" placeholder="Notes"></textarea></div>
+          <button class="btn btn-success w-100">Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white">All Authors</div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+          <thead><tr><th>ID</th><th>Name</th><th>Action</th></tr></thead>
+          <tbody>
+          {% for a in authors %}
+            <tr>
+              <td>{{ a.id }}</td>
+              <td>{{ a.first_name }} {{ a.last_name }}</td>
+              <td><a class="btn btn-sm btn-outline-primary" href="{% url 'author_detail' a.id %}">View</a></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="text-center py-3">No authors yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="mb-1">{{ author.first_name }} {{ author.last_name }}</h3>
+    <div class="text-muted mb-3">ID: {{ author.id }}</div>
+    <p class="mb-4"><strong>Notes:</strong> {{ author.notes|default:"—" }}</p>
+
+    <h5 class="mb-2">Books:</h5>
+    <ul>
+      {% for b in author.books.all %}
+        <li><a href="{% url 'book_detail' b.id %}">{{ b.title }}</a></li>
+      {% empty %}
+        <li class="text-muted">No books yet.</li>
+      {% endfor %}
+    </ul>
+
+    <form method="post" action="{% url 'add_book_to_author' author.id %}" class="row g-2 mt-3">
+      {% csrf_token %}
+      <div class="col-md-6">
+        <select name="book_id" class="form-select" {% if not books_to_add %}disabled{% endif %}>
+          {% if not books_to_add %}
+            <option selected>No available books to add</option>
+          {% else %}
+            <option selected disabled>select a book…</option>
+            {% for b in books_to_add %}
+              <option value="{{ b.id }}">{{ b.title }}</option>
+            {% endfor %}
+          {% endif %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-success w-100" {% if not books_to_add %}disabled{% endif %}>Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
